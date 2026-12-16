@@ -1,0 +1,54 @@
+{
+  "name": "@abhijat/tui",
+  "version": "0.1.0",
+  "description": "Modular React + Ink component library for terminal CLIs",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist/**/*.js",
+    "dist/**/*.d.ts",
+    "!dist/**/*.map",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js"
+    },
+    "./shimmer-text": {
+      "types": "./dist/components/shimmer-text/index.d.ts",
+      "import": "./dist/components/shimmer-text/index.js"
+    },
+    "./activity-indicator": {
+      "types": "./dist/components/activity-indicator/index.d.ts",
+      "import": "./dist/components/activity-indicator/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "ink": ">=5.0.0",
+    "react": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "@types/react": "^18.3.12",
+    "ink": "^5.1.0",
+    "ink-testing-library": "^4.0.0",
+    "react": "^18.3.1",
+    "typescript": "^5.7.2",
+    "vitest": "^4.1.12"
+  }
+}

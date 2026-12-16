@@ -1,0 +1,19 @@
+{
+  "name": "@abhijat/tui-workspace",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "examples/*"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "npm run build --workspace=@abhijat/tui && npm run build --workspace=@abhijat/tui-playground",
+    "typecheck": "npm run build --workspace=@abhijat/tui && npm run typecheck --workspaces",
+    "test": "npm run test --workspace=@abhijat/tui",
+    "demo": "npm run build --workspace=@abhijat/tui && npm run start --workspace=@abhijat/tui-playground",
+    "demo:once": "npm run build --workspace=@abhijat/tui && npm run start:once --workspace=@abhijat/tui-playground"
+  }
+}

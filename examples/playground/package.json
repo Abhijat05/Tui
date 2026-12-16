@@ -1,0 +1,21 @@
+{
+  "name": "@abhijat/tui-playground",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "start": "tsc && node dist/demo.js",
+    "start:once": "tsc && node dist/demo.js --once"
+  },
+  "dependencies": {
+    "@abhijat/tui": "*",
+    "ink": "^5.1.0",
+    "react": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "@types/react": "^18.3.12",
+    "typescript": "^5.7.2"
+  }
+}
