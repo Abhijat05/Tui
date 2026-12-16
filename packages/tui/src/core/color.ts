@@ -64,6 +64,12 @@ export function getCharShimmerWeight(
   return 0.5 * (1 + Math.cos(Math.PI * normalizedDist));
 }
 
+export interface ShimmerStyleOptions {
+  cycleMs?: number;
+  restColor?: string;
+  peakColor?: string;
+}
+
 /**
  * Computes the interpolated truecolor RGB shade and weight for one shimmer character.
  */
@@ -72,26 +78,32 @@ export function getShimmerCharStyle(
   charIndex: number,
   haloHex: string,
   now: number = Date.now(),
-  phaseOffsetMs: number = 0
+  phaseOffsetMs: number = 0,
+  options: ShimmerStyleOptions = {}
 ): ShimmerCharStyle {
+  const {
+    cycleMs = SHIMMER_CYCLE_MS,
+    restColor = SHIMMER_REST_COLOR,
+    peakColor = SHIMMER_PEAK_COLOR
+  } = options;
   const weight = getCharShimmerWeight(
     labelLength,
     charIndex,
     now,
-    SHIMMER_CYCLE_MS,
+    cycleMs,
     phaseOffsetMs
   );
   if (weight <= 0.01) {
-    return { color: SHIMMER_REST_COLOR, bold: false };
+    return { color: restColor, bold: false };
   }
   if (weight <= 0.55) {
     return {
-      color: interpolateHexColor(SHIMMER_REST_COLOR, haloHex, weight / 0.55),
+      color: interpolateHexColor(restColor, haloHex, weight / 0.55),
       bold: false
     };
   }
   return {
-    color: interpolateHexColor(haloHex, SHIMMER_PEAK_COLOR, (weight - 0.55) / 0.45),
+    color: interpolateHexColor(haloHex, peakColor, (weight - 0.55) / 0.45),
     bold: weight >= 0.78
   };
 }
